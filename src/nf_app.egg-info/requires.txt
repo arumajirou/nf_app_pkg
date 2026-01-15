@@ -1,0 +1,13 @@
+pandas>=2.0.0
+numpy>=1.23.0
+
+[dev]
+pytest>=8.0.0
+pytest-cov>=5.0.0
+
+[neuralforecast]
+neuralforecast>=1.7.0
+
+[postgres]
+SQLAlchemy>=2.0.0
+psycopg[binary]>=3.1.0

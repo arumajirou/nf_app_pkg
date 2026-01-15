@@ -1,0 +1,126 @@
+{
+    "tests_by_mangled_function_name": {
+        "nf_app.transforms.x_coerce_dtypes": [
+            "tests/test_basic_checks.py::test_basic_checks_ok",
+            "tests/test_preflight.py::test_preflight_returns_coerced",
+            "tests/test_whitebox_branches.py::test_basic_checks_non_monotonic_raises",
+            "tests/test_basic_checks.py::test_basic_checks_duplicate_raises",
+            "tests/test_whitebox_branches.py::test_coerce_dtypes_missing_ds_executes_false_branch_and_raises",
+            "tests/test_whitebox_branches.py::test_coerce_dtypes_allows_missing_y",
+            "tests/test_whitebox_branches.py::test_coerce_dtypes_missing_required_raises",
+            "tests/test_whitebox_branches.py::test_basic_checks_missing_required_column_raises",
+            "tests/test_transforms.py::test_coerce_dtypes",
+            "tests/test_preflight.py::test_preflight_blocks_duplicate"
+        ],
+        "nf_app.quality.basic_checks.x_basic_checks": [
+            "tests/test_basic_checks.py::test_basic_checks_ok",
+            "tests/test_preflight.py::test_preflight_returns_coerced",
+            "tests/test_whitebox_branches.py::test_basic_checks_non_monotonic_raises",
+            "tests/test_basic_checks.py::test_basic_checks_duplicate_raises",
+            "tests/test_whitebox_branches.py::test_basic_checks_missing_required_column_raises",
+            "tests/test_preflight.py::test_preflight_blocks_duplicate"
+        ],
+        "nf_app.cli.x_main": [
+            "tests/test_cli.py::test_cli_version_prints_version",
+            "tests/test_cli.py::test_cli_no_args_prints_help"
+        ],
+        "nf_app.feature_router.x\u01c1FeatureRouter\u01c1split_columns": [
+            "tests/test_static_builder.py::test_build_static_df",
+            "tests/test_whitebox_branches.py::test_build_static_df_no_static_features_returns_empty",
+            "tests/test_futr_builder.py::test_build_futr_df",
+            "tests/test_feature_router.py::test_feature_router_splits_columns",
+            "tests/test_df_builder.py::test_build_df_keeps_required_and_hist"
+        ],
+        "nf_app.builders.df_builder.x_build_df": [
+            "tests/test_df_builder.py::test_build_df_requires_cols",
+            "tests/test_df_builder.py::test_build_df_keeps_required_and_hist"
+        ],
+        "nf_app.feature_router.x\u01c1FeatureRouter\u01c1__init__": [
+            "tests/test_static_builder.py::test_build_static_df",
+            "tests/test_futr_builder.py::test_build_futr_df",
+            "tests/test_whitebox_branches.py::test_build_static_df_missing_unique_id_raises",
+            "tests/test_whitebox_branches.py::test_build_static_df_no_static_features_returns_empty",
+            "tests/test_feature_router.py::test_feature_router_splits_columns",
+            "tests/test_whitebox_branches.py::test_build_futr_df_missing_columns_raises",
+            "tests/test_df_builder.py::test_build_df_keeps_required_and_hist",
+            "tests/test_df_builder.py::test_build_df_requires_cols"
+        ],
+        "nf_app.builders.futr_builder.x_build_futr_df": [
+            "tests/test_futr_builder.py::test_build_futr_df",
+            "tests/test_whitebox_branches.py::test_build_futr_df_missing_columns_raises"
+        ],
+        "nf_app.builders.futr_builder.x_build_future_dates": [
+            "tests/test_futr_builder.py::test_build_future_dates_generates_horizon",
+            "tests/test_whitebox_branches.py::test_build_future_dates_converts_non_timestamp",
+            "tests/test_whitebox_branches.py::test_build_future_dates_h_must_be_positive"
+        ],
+        "nf_app.logging.x\u01c1_RunIdFilter\u01c1__init__": [
+            "tests/test_logging.py::test_logger_injects_run_id",
+            "tests/test_whitebox_branches.py::test_get_logger_idempotent_handlers_and_filters",
+            "tests/test_whitebox_branches.py::test_logging_filter_respects_existing_run_id"
+        ],
+        "nf_app.logging.x_get_logger": [
+            "tests/test_logging.py::test_logger_injects_run_id",
+            "tests/test_whitebox_branches.py::test_get_logger_without_run_context_adds_no_filter",
+            "tests/test_whitebox_branches.py::test_get_logger_idempotent_handlers_and_filters",
+            "tests/test_whitebox_branches.py::test_logging_filter_respects_existing_run_id"
+        ],
+        "nf_app.logging.x\u01c1_RunIdFilter\u01c1filter": [
+            "tests/test_logging.py::test_logger_injects_run_id",
+            "tests/test_whitebox_branches.py::test_logging_filter_respects_existing_run_id"
+        ],
+        "nf_app.model_runner.x_fit_predict_neuralforecast": [
+            "tests/test_model_runner_whitebox.py::test_model_runner_selects_autonhits",
+            "tests/test_model_runner_whitebox.py::test_model_runner_selects_nbeatsx",
+            "tests/test_model_runner_whitebox.py::test_model_runner_success_path_with_stub",
+            "tests/test_model_runner_whitebox.py::test_model_runner_raises_when_neuralforecast_missing",
+            "tests/test_model_runner_whitebox.py::test_model_runner_unknown_model_raises"
+        ],
+        "nf_app.preflight.x_preflight": [
+            "tests/test_preflight.py::test_preflight_returns_coerced",
+            "tests/test_preflight.py::test_preflight_blocks_duplicate"
+        ],
+        "nf_app.builders.static_builder.x_build_static_df": [
+            "tests/test_static_builder.py::test_build_static_df",
+            "tests/test_whitebox_branches.py::test_build_static_df_no_static_features_returns_empty",
+            "tests/test_whitebox_branches.py::test_build_static_df_missing_unique_id_raises"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_basic_checks.py::test_basic_checks_ok": 0.002939709011116065,
+        "tests/test_basic_checks.py::test_basic_checks_duplicate_raises": 0.0011982699943473563,
+        "tests/test_cli.py::test_cli_version_prints_version": 0.0005222199979471043,
+        "tests/test_cli.py::test_cli_no_args_prints_help": 0.00048343501111958176,
+        "tests/test_config.py::test_config_from_env": 0.00017368898261338472,
+        "tests/test_df_builder.py::test_build_df_keeps_required_and_hist": 0.0007004020153544843,
+        "tests/test_df_builder.py::test_build_df_requires_cols": 0.0005405190022429451,
+        "tests/test_feature_router.py::test_feature_router_splits_columns": 0.0003269320004619658,
+        "tests/test_futr_builder.py::test_build_futr_df": 0.0006444079917855561,
+        "tests/test_futr_builder.py::test_build_future_dates_generates_horizon": 0.001155155012384057,
+        "tests/test_logging.py::test_logger_injects_run_id": 0.0004239739937474951,
+        "tests/test_model_runner_whitebox.py::test_model_runner_raises_when_neuralforecast_missing": 0.00039208598900586367,
+        "tests/test_model_runner_whitebox.py::test_model_runner_success_path_with_stub": 0.0005317499890225008,
+        "tests/test_model_runner_whitebox.py::test_model_runner_unknown_model_raises": 0.0003142879868391901,
+        "tests/test_model_runner_whitebox.py::test_model_runner_selects_nbeatsx": 0.0005553530063480139,
+        "tests/test_model_runner_whitebox.py::test_model_runner_selects_autonhits": 0.0004083600069861859,
+        "tests/test_preflight.py::test_preflight_returns_coerced": 0.0012247190170455724,
+        "tests/test_preflight.py::test_preflight_blocks_duplicate": 0.0011024500272469595,
+        "tests/test_static_builder.py::test_build_static_df": 0.0010727509943535551,
+        "tests/test_transforms.py::test_coerce_dtypes": 0.000693237001542002,
+        "tests/test_whitebox_branches.py::test_build_futr_df_missing_columns_raises": 0.00022106998949311674,
+        "tests/test_whitebox_branches.py::test_build_future_dates_h_must_be_positive": 0.00024105398915708065,
+        "tests/test_whitebox_branches.py::test_build_future_dates_converts_non_timestamp": 0.0006307870207820088,
+        "tests/test_whitebox_branches.py::test_build_static_df_missing_unique_id_raises": 0.00027692000730894506,
+        "tests/test_whitebox_branches.py::test_build_static_df_no_static_features_returns_empty": 0.0008729709807084873,
+        "tests/test_whitebox_branches.py::test_feature_rules_from_mapping_covers_branch": 0.00012750299356412143,
+        "tests/test_whitebox_branches.py::test_basic_checks_missing_required_column_raises": 0.0010875640145968646,
+        "tests/test_whitebox_branches.py::test_basic_checks_non_monotonic_raises": 0.0018481259903637692,
+        "tests/test_whitebox_branches.py::test_coerce_dtypes_missing_required_raises": 0.0005027299921493977,
+        "tests/test_whitebox_branches.py::test_logging_filter_respects_existing_run_id": 0.0001628439931664616,
+        "tests/test_whitebox_branches.py::test_get_logger_idempotent_handlers_and_filters": 0.00014417601050809026,
+        "tests/test_whitebox_branches.py::test_get_logger_without_run_context_adds_no_filter": 0.0001543720136396587,
+        "tests/test_whitebox_branches.py::test_coerce_dtypes_allows_missing_y": 0.0005897389928577468,
+        "tests/test_whitebox_branches.py::test_coerce_dtypes_missing_ds_executes_false_branch_and_raises": 0.00038525999116245657
+    },
+    "stats_time": 2.928040442
+}

@@ -1,0 +1,2 @@
+[console_scripts]
+nf-app = nf_app.cli:main
