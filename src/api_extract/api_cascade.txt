@@ -1,0 +1,45 @@
+[module] nf_app  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/__init__.py
+[module] nf_app.builders  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/__init__.py
+[module] nf_app.builders.df_builder  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/df_builder.py
+  [function] nf_app.builders.df_builder.build_df(raw: pd.DataFrame, router: FeatureRouter) -> pd.DataFrame  L12
+[module] nf_app.builders.futr_builder  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/futr_builder.py
+  [function] nf_app.builders.futr_builder.build_futr_df(raw: pd.DataFrame, router: FeatureRouter) -> pd.DataFrame  L9
+  [function] nf_app.builders.futr_builder.build_future_dates(last_ds: pd.Series, h: int, freq: str) -> pd.DataFrame  L30
+[module] nf_app.builders.static_builder  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/static_builder.py
+  [function] nf_app.builders.static_builder.build_static_df(raw: pd.DataFrame, router: FeatureRouter) -> pd.DataFrame  L8
+[module] nf_app.cli  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/cli.py
+  [function] nf_app.cli.main(argv: list[str] | None = None) -> int  L8
+[module] nf_app.config  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py
+  [class] nf_app.config.NFConfig  L8
+    [method:staticmethod] nf_app.config.NFConfig._getenv(name: str, default: str | None = None) -> str | None  L25
+    [method:classmethod] nf_app.config.NFConfig.from_env(cls, prefix: str = 'NF_') -> 'NFConfig'  L32
+    [method:instance] nf_app.config.NFConfig.is_dry(self) -> bool  L57
+[module] nf_app.errors  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py
+  [class] nf_app.errors.DBError  L9 bases=['NFAppError']
+  [class] nf_app.errors.DataError  L5 bases=['NFAppError']
+  [class] nf_app.errors.ModelError  L13 bases=['NFAppError']
+  [class] nf_app.errors.NFAppError  L1 bases=['Exception']
+[module] nf_app.feature_router  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py
+  [class] nf_app.feature_router.FeatureRouter  L19
+    [method:instance] nf_app.feature_router.FeatureRouter.__init__(self, rules: FeatureRuleSet | None = None)  L20
+    [method:instance] nf_app.feature_router.FeatureRouter.split_columns(self, columns: Iterable[str]) -> FeatureSplit  L23
+  [class] nf_app.feature_router.FeatureSplit  L10
+[module] nf_app.feature_rules  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_rules.py
+  [class] nf_app.feature_rules.FeatureRuleSet  L7
+    [method:classmethod] nf_app.feature_rules.FeatureRuleSet.from_mapping(cls, mapping: dict[str, object]) -> 'FeatureRuleSet'  L25
+[module] nf_app.logging  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py
+  [function] nf_app.logging.get_logger(name: str = 'nf_app', run_context: RunContext | None = None) -> logging.Logger  L26
+  [class] nf_app.logging.RunContext  L8
+  [class] nf_app.logging._RunIdFilter  L14 bases=['logging.Filter']
+    [method:instance] nf_app.logging._RunIdFilter.__init__(self, run_id: str)  L15
+    [method:instance] nf_app.logging._RunIdFilter.filter(self, record: logging.LogRecord) -> bool  L19
+[module] nf_app.model_runner  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/model_runner.py
+  [function] nf_app.model_runner.fit_predict_neuralforecast(df: pd.DataFrame, h: int, model_name: str = 'NHITS', futr_df: pd.DataFrame | None = None, static_df: pd.DataFrame | None = None, freq: str | None = None) -> FitPredictResult  L15
+  [class] nf_app.model_runner.FitPredictResult  L11
+[module] nf_app.preflight  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/preflight.py
+  [function] nf_app.preflight.preflight(df: pd.DataFrame) -> pd.DataFrame  L9
+[module] nf_app.quality  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/quality/__init__.py
+[module] nf_app.quality.basic_checks  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/quality/basic_checks.py
+  [function] nf_app.quality.basic_checks.basic_checks(df: pd.DataFrame) -> None  L8
+[module] nf_app.transforms  file=/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/transforms.py
+  [function] nf_app.transforms.coerce_dtypes(df: pd.DataFrame) -> pd.DataFrame  L8

@@ -1,0 +1,46 @@
+kind,qualified_name,name,file,line,bases,decorators,method_type,signature,returns,args,doc
+module,nf_app.feature_router,feature_router,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py,,,,,,,,
+class,nf_app.feature_router.FeatureSplit,FeatureSplit,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py,10,,,,,,,列の分類結果。
+class,nf_app.feature_router.FeatureRouter,FeatureRouter,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py,19,,,,,,,
+method,nf_app.feature_router.FeatureRouter.__init__,__init__,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py,20,,,instance,"(self, rules: FeatureRuleSet | None = None)",,self:; rules:FeatureRuleSet | None=None,
+method,nf_app.feature_router.FeatureRouter.split_columns,split_columns,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py,23,,,instance,"(self, columns: Iterable[str]) -> FeatureSplit",FeatureSplit,self:; columns:Iterable[str],
+module,nf_app.logging,logging,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py,,,,,,,,
+function,nf_app.logging.get_logger,get_logger,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py,26,,,,"(name: str = 'nf_app', run_context: RunContext | None = None) -> logging.Logger",logging.Logger,name:str='nf_app'; run_context:RunContext | None=None,標準 logger を返します。  - 2重ハンドラを避ける（idempotent） - run_id を LogRecord に付与
+class,nf_app.logging.RunContext,RunContext,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py,8,,,,,,,run_id をログに差し込むためのコンテキスト（context）。
+class,nf_app.logging._RunIdFilter,_RunIdFilter,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py,14,logging.Filter,,,,,,
+method,nf_app.logging._RunIdFilter.__init__,__init__,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py,15,,,instance,"(self, run_id: str)",,self:; run_id:str,
+method,nf_app.logging._RunIdFilter.filter,filter,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py,19,,,instance,"(self, record: logging.LogRecord) -> bool",bool,self:; record:logging.LogRecord,
+module,nf_app.cli,cli,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/cli.py,,,,,,,,
+function,nf_app.cli.main,main,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/cli.py,8,,,,(argv: list[str] | None = None) -> int,int,argv:list[str] | None=None,
+module,nf_app.preflight,preflight,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/preflight.py,,,,,,,,
+function,nf_app.preflight.preflight,preflight,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/preflight.py,9,,,,(df: pd.DataFrame) -> pd.DataFrame,pd.DataFrame,df:pd.DataFrame,実行前検査（preflight）。  まずは最小の品質ゲートのみ： - 型変換（ds/y/unique_id） - 重複・時系列順序チェック  将来的にはここに、リーク検査（leak audit）や署名（signature）を足します。
+module,nf_app.model_runner,model_runner,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/model_runner.py,,,,,,,,
+function,nf_app.model_runner.fit_predict_neuralforecast,fit_predict_neuralforecast,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/model_runner.py,15,,,,"(df: pd.DataFrame, h: int, model_name: str = 'NHITS', futr_df: pd.DataFrame | None = None, static_df: pd.DataFrame | None = None, freq: str | None = None) -> FitPredictResult",FitPredictResult,df:pd.DataFrame; h:int; model_name:str='NHITS'; futr_df:pd.DataFrame | None=None; static_df:pd.DataFrame | None=None; freq:str | None=None,NeuralForecast を使った学習＋予測の最小ラッパ。  このリポジトリでは NeuralForecast 依存を optional にしているため、 neuralforecast が未インストールの場合は ModelError を出します。
+class,nf_app.model_runner.FitPredictResult,FitPredictResult,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/model_runner.py,11,,,,,,,
+module,nf_app.config,config,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py,,,,,,,,
+class,nf_app.config.NFConfig,NFConfig,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py,8,,,,,,,設定（Config）。  まずは環境変数（environment variables）だけで成立する最小形にしています。 将来、.env / YAML / DB（PostgreSQL）などへ拡張しても、 この dataclass を“単一の真実（single source of truth）”として扱う想定です。
+method,nf_app.config.NFConfig._getenv,_getenv,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py,25,,staticmethod,staticmethod,"(name: str, default: str | None = None) -> str | None",str | None,name:str; default:str | None=None,
+method,nf_app.config.NFConfig.from_env,from_env,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py,32,,classmethod,classmethod,"(cls, prefix: str = 'NF_') -> 'NFConfig'",'NFConfig',cls:; prefix:str='NF_',環境変数から設定を生成します。  例：   - NF_RUN_MODE   - NF_ARTIFACT_ROOT   - NF_MODEL_DB_URL   - NF_DATASET_DB_URL
+method,nf_app.config.NFConfig.is_dry,is_dry,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py,57,,,instance,(self) -> bool,bool,self:,
+module,nf_app.transforms,transforms,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/transforms.py,,,,,,,,
+function,nf_app.transforms.coerce_dtypes,coerce_dtypes,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/transforms.py,8,,,,(df: pd.DataFrame) -> pd.DataFrame,pd.DataFrame,df:pd.DataFrame,NeuralForecast に渡す前に、最低限の型を揃えます。  - ds: datetime64[ns] - y: float64（欠損は NaN のまま）
+module,nf_app,nf_app,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/__init__.py,,,,,,,,nf_app: NeuralForecast 周辺の薄いユーティリティ。  このパッケージは、NeuralForecast（Nixtla）そのものではなく、 - 設定（Config） - ロギング（Logging） - 例外設計（Errors） - 特徴（外生変数）の prefix ルーティング - df/futr_df/static_df の生成 - 品質ゲート（Quality gates） な
+module,nf_app.feature_rules,feature_rules,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_rules.py,,,,,,,,
+class,nf_app.feature_rules.FeatureRuleSet,FeatureRuleSet,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_rules.py,7,,,,,,,列名 prefix による特徴分類ルール。  - hist_ : 過去の外生特徴（historical exogenous） - futr_ : 未来の外生特徴（future exogenous） - stat_ : 静的特徴（static features）  ※ NeuralForecast の用語に合わせています。
+method,nf_app.feature_rules.FeatureRuleSet.from_mapping,from_mapping,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_rules.py,25,,classmethod,classmethod,"(cls, mapping: dict[str, object]) -> 'FeatureRuleSet'",'FeatureRuleSet',"cls:; mapping:dict[str, object]",
+module,nf_app.errors,errors,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py,,,,,,,,
+class,nf_app.errors.NFAppError,NFAppError,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py,1,Exception,,,,,,nf_app の基底例外（base exception）。
+class,nf_app.errors.DataError,DataError,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py,5,NFAppError,,,,,,データ（data）由来の失敗。
+class,nf_app.errors.DBError,DBError,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py,9,NFAppError,,,,,,DB（database）由来の失敗。
+class,nf_app.errors.ModelError,ModelError,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py,13,NFAppError,,,,,,モデル（model）由来の失敗。
+module,nf_app.quality.basic_checks,basic_checks,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/quality/basic_checks.py,,,,,,,,
+function,nf_app.quality.basic_checks.basic_checks,basic_checks,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/quality/basic_checks.py,8,,,,(df: pd.DataFrame) -> None,None,df:pd.DataFrame,"最低限の品質チェック（quality gate）。  - 必須列: unique_id, ds, y - (unique_id, ds) の重複なし - ds は unique_id ごとに昇順"
+module,nf_app.quality,quality,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/quality/__init__.py,,,,,,,,品質ゲート（quality gates）。
+module,nf_app.builders.futr_builder,futr_builder,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/futr_builder.py,,,,,,,,
+function,nf_app.builders.futr_builder.build_futr_df,build_futr_df,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/futr_builder.py,9,,,,"(raw: pd.DataFrame, router: FeatureRouter) -> pd.DataFrame",pd.DataFrame,raw:pd.DataFrame; router:FeatureRouter,"predict(futr_df=...) 用の futr_df を生成します。  最小仕様：   - 必須列: unique_id, ds   - futr_... を含む場合はそれらも含める  注意：NeuralForecast の predict は、ホライズン（horizon）分の ds が きちんと揃っていることを前提にします。ここでは“形”だけ作り、 揃っているかどうかは品質ゲート（pr"
+function,nf_app.builders.futr_builder.build_future_dates,build_future_dates,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/futr_builder.py,30,,,,"(last_ds: pd.Series, h: int, freq: str) -> pd.DataFrame",pd.DataFrame,last_ds:pd.Series; h:int; freq:str,"各 unique_id ごとの最後の ds から、未来の ds を h ステップ生成します。  last_ds: index = unique_id, value = pandas.Timestamp"
+module,nf_app.builders.static_builder,static_builder,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/static_builder.py,,,,,,,,
+function,nf_app.builders.static_builder.build_static_df,build_static_df,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/static_builder.py,8,,,,"(raw: pd.DataFrame, router: FeatureRouter) -> pd.DataFrame",pd.DataFrame,raw:pd.DataFrame; router:FeatureRouter,static_df（静的特徴）を生成します。  - stat_... を unique_id ごとに1行へ集約（まずは先頭を採用） - stat_ が無い場合は空 DataFrame を返す（NeuralForecast に渡さない）
+module,nf_app.builders,builders,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/__init__.py,,,,,,,,df / futr_df / static_df 生成ユーティリティ。
+module,nf_app.builders.df_builder,df_builder,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/df_builder.py,,,,,,,,
+function,nf_app.builders.df_builder.build_df,build_df,/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/df_builder.py,12,,,,"(raw: pd.DataFrame, router: FeatureRouter) -> pd.DataFrame",pd.DataFrame,raw:pd.DataFrame; router:FeatureRouter,"NeuralForecast.fit 用の df を生成します。  仕様（最小）：   - 必須列: unique_id, ds, y   - hist_...: 学習 df に残す   - futr_/stat_...: 学習 df から除外（別途 futr_df / static_df へ）"

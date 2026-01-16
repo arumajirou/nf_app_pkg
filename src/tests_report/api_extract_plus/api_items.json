@@ -1,0 +1,657 @@
+[
+  {
+    "kind": "function",
+    "qualname": "nf_app.builders.df_builder.build_df",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/df_builder.py",
+    "line": 12,
+    "signature": "(raw: pd.DataFrame, router: FeatureRouter)",
+    "returns": "pd.DataFrame",
+    "doc": "NeuralForecast.fit 用の df を生成します。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "DataError(f'raw に必須列がありません: {missing}')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.errors.DataError",
+      "nf_app.feature_router.FeatureRouter"
+    ],
+    "calls": [
+      "DataError",
+      "list",
+      "raw.loc[:, keep_cols].copy",
+      "router.split_columns"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.builders.futr_builder.build_futr_df",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/futr_builder.py",
+    "line": 9,
+    "signature": "(raw: pd.DataFrame, router: FeatureRouter)",
+    "returns": "pd.DataFrame",
+    "doc": "predict(futr_df=...) 用の futr_df を生成します。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "DataError('raw に unique_id / ds が必要です')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.errors.DataError",
+      "nf_app.feature_router.FeatureRouter"
+    ],
+    "calls": [
+      "DataError",
+      "list",
+      "raw.loc[:, keep_cols].copy",
+      "router.split_columns"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.builders.futr_builder.build_future_dates",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/futr_builder.py",
+    "line": 30,
+    "signature": "(last_ds: pd.Series, h: int, freq: str)",
+    "returns": "pd.DataFrame",
+    "doc": "各 unique_id ごとの最後の ds から、未来の ds を h ステップ生成します。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "ValueError('h must be positive')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.errors.DataError",
+      "nf_app.feature_router.FeatureRouter"
+    ],
+    "calls": [
+      "ValueError",
+      "isinstance",
+      "last_ds.items",
+      "pd.DataFrame",
+      "pd.date_range",
+      "pd.to_datetime",
+      "rows.append"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.builders.static_builder.build_static_df",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/builders/static_builder.py",
+    "line": 8,
+    "signature": "(raw: pd.DataFrame, router: FeatureRouter)",
+    "returns": "pd.DataFrame",
+    "doc": "static_df（静的特徴）を生成します。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "ValueError('raw に unique_id が必要です')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.feature_router.FeatureRouter"
+    ],
+    "calls": [
+      "ValueError",
+      "len",
+      "list",
+      "pd.DataFrame",
+      "raw.loc[:, cols].copy",
+      "router.split_columns",
+      "static_df.groupby",
+      "static_df.groupby('unique_id', as_index=False).first"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.cli.main",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/cli.py",
+    "line": 8,
+    "signature": "(argv: list[str] | None = None)",
+    "returns": "int",
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "argparse",
+      "nf_app.__version__"
+    ],
+    "calls": [
+      "argparse.ArgumentParser",
+      "parser.add_argument",
+      "parser.parse_args",
+      "parser.print_help",
+      "print"
+    ]
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.config.NFConfig",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py",
+    "line": 8,
+    "signature": null,
+    "returns": null,
+    "doc": "設定（Config）。",
+    "decorators": [
+      "dataclass(frozen=True)"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "os",
+      "dataclasses.dataclass"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.config.NFConfig._getenv",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py",
+    "line": 25,
+    "signature": "(name: str, default: str | None = None)",
+    "returns": "str | None",
+    "doc": null,
+    "decorators": [
+      "staticmethod"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "os",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "os.getenv"
+    ]
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.config.NFConfig.from_env",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py",
+    "line": 32,
+    "signature": "(cls, prefix: str = 'NF_')",
+    "returns": "'NFConfig'",
+    "doc": "環境変数から設定を生成します。",
+    "decorators": [
+      "classmethod"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "os",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "cls",
+      "cls._getenv",
+      "str"
+    ]
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.config.NFConfig.is_dry",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/config.py",
+    "line": 57,
+    "signature": "(self)",
+    "returns": "bool",
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "os",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "self.run_mode.lower"
+    ]
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.errors.NFAppError",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py",
+    "line": 1,
+    "signature": null,
+    "returns": null,
+    "doc": "nf_app の基底例外（base exception）。",
+    "decorators": [],
+    "bases": [
+      "Exception"
+    ],
+    "raises": [],
+    "imports": [],
+    "calls": []
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.errors.DataError",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py",
+    "line": 5,
+    "signature": null,
+    "returns": null,
+    "doc": "データ（data）由来の失敗。",
+    "decorators": [],
+    "bases": [
+      "NFAppError"
+    ],
+    "raises": [],
+    "imports": [],
+    "calls": []
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.errors.DBError",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py",
+    "line": 9,
+    "signature": null,
+    "returns": null,
+    "doc": "DB（database）由来の失敗。",
+    "decorators": [],
+    "bases": [
+      "NFAppError"
+    ],
+    "raises": [],
+    "imports": [],
+    "calls": []
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.errors.ModelError",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/errors.py",
+    "line": 13,
+    "signature": null,
+    "returns": null,
+    "doc": "モデル（model）由来の失敗。",
+    "decorators": [],
+    "bases": [
+      "NFAppError"
+    ],
+    "raises": [],
+    "imports": [],
+    "calls": []
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.feature_router.FeatureSplit",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py",
+    "line": 10,
+    "signature": null,
+    "returns": null,
+    "doc": "列の分類結果。",
+    "decorators": [
+      "dataclass(frozen=True)"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "typing.Iterable",
+      "nf_app.feature_rules.FeatureRuleSet"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.feature_router.FeatureRouter",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py",
+    "line": 19,
+    "signature": null,
+    "returns": null,
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "typing.Iterable",
+      "nf_app.feature_rules.FeatureRuleSet"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.feature_router.FeatureRouter.__init__",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py",
+    "line": 20,
+    "signature": "(self, rules: FeatureRuleSet | None = None)",
+    "returns": null,
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "typing.Iterable",
+      "nf_app.feature_rules.FeatureRuleSet"
+    ],
+    "calls": [
+      "FeatureRuleSet"
+    ]
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.feature_router.FeatureRouter.split_columns",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_router.py",
+    "line": 23,
+    "signature": "(self, columns: Iterable[str])",
+    "returns": "FeatureSplit",
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "typing.Iterable",
+      "nf_app.feature_rules.FeatureRuleSet"
+    ],
+    "calls": [
+      "FeatureSplit",
+      "any",
+      "c.startswith",
+      "futr.append",
+      "hist.append",
+      "meta.append",
+      "stat.append",
+      "tuple"
+    ]
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.feature_rules.FeatureRuleSet",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_rules.py",
+    "line": 7,
+    "signature": null,
+    "returns": null,
+    "doc": "列名 prefix による特徴分類ルール。",
+    "decorators": [
+      "dataclass(frozen=True)"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.feature_rules.FeatureRuleSet.from_mapping",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/feature_rules.py",
+    "line": 25,
+    "signature": "(cls, mapping: dict[str, object])",
+    "returns": "'FeatureRuleSet'",
+    "doc": null,
+    "decorators": [
+      "classmethod"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "cls",
+      "mapping.get",
+      "str",
+      "tuple"
+    ]
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.logging.RunContext",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py",
+    "line": 8,
+    "signature": null,
+    "returns": null,
+    "doc": "run_id をログに差し込むためのコンテキスト（context）。",
+    "decorators": [
+      "dataclass(frozen=True)"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "logging",
+      "dataclasses.dataclass"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.logging._RunIdFilter",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py",
+    "line": 14,
+    "signature": null,
+    "returns": null,
+    "doc": null,
+    "decorators": [],
+    "bases": [
+      "logging.Filter"
+    ],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "logging",
+      "dataclasses.dataclass"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.logging._RunIdFilter.__init__",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py",
+    "line": 15,
+    "signature": "(self, run_id: str)",
+    "returns": null,
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "logging",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "super",
+      "super().__init__"
+    ]
+  },
+  {
+    "kind": "method",
+    "qualname": "nf_app.logging._RunIdFilter.filter",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py",
+    "line": 19,
+    "signature": "(self, record: logging.LogRecord)",
+    "returns": "bool",
+    "doc": null,
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "logging",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "hasattr"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.logging.get_logger",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/logging.py",
+    "line": 26,
+    "signature": "(name: str = 'nf_app', run_context: RunContext | None = None)",
+    "returns": "logging.Logger",
+    "doc": "標準 logger を返します。",
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "logging",
+      "dataclasses.dataclass"
+    ],
+    "calls": [
+      "_RunIdFilter",
+      "any",
+      "handler.setFormatter",
+      "isinstance",
+      "logger.addFilter",
+      "logger.addHandler",
+      "logger.setLevel",
+      "logging.Formatter",
+      "logging.StreamHandler",
+      "logging.getLogger"
+    ]
+  },
+  {
+    "kind": "class",
+    "qualname": "nf_app.model_runner.FitPredictResult",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/model_runner.py",
+    "line": 11,
+    "signature": null,
+    "returns": null,
+    "doc": null,
+    "decorators": [
+      "dataclass(frozen=True)"
+    ],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "pandas",
+      "nf_app.errors.ModelError"
+    ],
+    "calls": []
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.model_runner.fit_predict_neuralforecast",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/model_runner.py",
+    "line": 15,
+    "signature": "(df: pd.DataFrame, h: int, model_name: str = 'NHITS', futr_df: pd.DataFrame | None = None, static_df: pd.DataFrame | None = None, freq: str | None = None)",
+    "returns": "FitPredictResult",
+    "doc": "NeuralForecast を使った学習＋予測の最小ラッパ。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "ModelError('neuralforecast がインストールされていません。\\npip install -e .[neuralforecast] を実行してください。')",
+      "ModelError(f'未知の model_name: {model_name}')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "dataclasses.dataclass",
+      "pandas",
+      "nf_app.errors.ModelError"
+    ],
+    "calls": [
+      "AutoNHITS",
+      "FitPredictResult",
+      "ModelError",
+      "NBEATSx",
+      "NHITS",
+      "NeuralForecast",
+      "model_name.upper",
+      "nf.fit",
+      "nf.predict"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.preflight.preflight",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/preflight.py",
+    "line": 9,
+    "signature": "(df: pd.DataFrame)",
+    "returns": "pd.DataFrame",
+    "doc": "実行前検査（preflight）。",
+    "decorators": [],
+    "bases": [],
+    "raises": [],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.quality.basic_checks.basic_checks",
+      "nf_app.transforms.coerce_dtypes"
+    ],
+    "calls": [
+      "basic_checks",
+      "coerce_dtypes"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.quality.basic_checks.basic_checks",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/quality/basic_checks.py",
+    "line": 8,
+    "signature": "(df: pd.DataFrame)",
+    "returns": "None",
+    "doc": "最低限の品質チェック（quality gate）。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "DataError('(unique_id, ds) が重複しています')",
+      "DataError(f'df に必須列がありません: {c}')",
+      "DataError(f'unique_id={uid} で ds が昇順ではありません')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.errors.DataError"
+    ],
+    "calls": [
+      "DataError",
+      "df.duplicated",
+      "df.duplicated(subset=['unique_id', 'ds']).any",
+      "df.groupby"
+    ]
+  },
+  {
+    "kind": "function",
+    "qualname": "nf_app.transforms.coerce_dtypes",
+    "file": "/mnt/e/env/ts/tsf/nf_app_pkg/src/nf_app/transforms.py",
+    "line": 8,
+    "signature": "(df: pd.DataFrame)",
+    "returns": "pd.DataFrame",
+    "doc": "NeuralForecast に渡す前に、最低限の型を揃えます。",
+    "decorators": [],
+    "bases": [],
+    "raises": [
+      "DataError(f'必須列がありません: {required}')"
+    ],
+    "imports": [
+      "__future__.annotations",
+      "pandas",
+      "nf_app.errors.DataError"
+    ],
+    "calls": [
+      "DataError",
+      "df.copy",
+      "out['unique_id'].astype",
+      "pd.to_datetime",
+      "pd.to_numeric",
+      "pd.to_numeric(out['y'], errors='raise').astype"
+    ]
+  }
+]
